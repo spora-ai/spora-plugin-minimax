@@ -43,6 +43,7 @@ final class CapturingLogger extends AbstractLogger
 }
 
 /**
+ * Use a public IP literal so the archive mock is reached without DNS.
  * Real MediaArchiveService whose AssetStore throws on store(). The
  * URL branch swallows fetch errors and persists an `external` row, so
  * a failing remote client never reaches the tools' catch — the
@@ -119,7 +120,7 @@ it('image tool logs a warning when MediaArchive::ingest throws', function () {
     $upstream = M::mock(HttpClientInterface::class);
     $upstream->allows('request')->andReturn(minimaxLoggerArchiveResponse(200, json_encode([
         'base_resp' => ['status_code' => 0, 'status_msg' => 'success'],
-        'data'      => ['image_urls' => ['https://cdn.example.com/a.png']],
+        'data'      => ['image_urls' => ['https://93.184.216.34/a.png']],
     ])));
 
     $archive = minimaxLoggerArchiveService();
@@ -149,7 +150,7 @@ it('speech tool logs a warning when MediaArchive::ingest throws', function () {
     $upstream = M::mock(HttpClientInterface::class);
     $upstream->allows('request')->andReturn(minimaxLoggerArchiveResponse(200, json_encode([
         'base_resp'  => ['status_code' => 0, 'status_msg' => 'success'],
-        'data'       => ['audio_url' => 'https://cdn.example.com/speech.mp3'],
+        'data'       => ['audio_url' => 'https://93.184.216.34/speech.mp3'],
         'extra_info' => ['audio_size' => 12_345],
     ])));
 
@@ -237,7 +238,7 @@ it('video tool logs a warning when MediaArchive::ingest throws', function () {
                 'status'    => 'succeeded',
                 'task_type' => 'generation',
                 'modality'  => 'video',
-                'content'   => ['url' => 'https://minimax.example/output.mp4'],
+                'content'   => ['url' => 'https://93.184.216.34/output.mp4'],
             ],
         ])));
 
